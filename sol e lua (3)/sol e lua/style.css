@@ -1,0 +1,274 @@
+/* Reset básico */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+
+* {
+  margin: 0;
+  /* Remove margens padrão de todos os elementos */
+  padding: 0;
+  /* Remove espaçamentos internos padrão */
+  box-sizing: border-box;
+  /* Garante que padding e borda não aumentem o tamanho total do elemento */
+}
+
+/* Estilos para o corpo e o HTML */
+body,
+html {
+  height: 100%;
+  /* Ocupa 100% da altura da janela */
+  font-family: 'Arial', sans-serif;
+  /* Fonte principal será Arial, ou outra sem serifa */
+  background-color: #000;
+  /* Fundo preto */
+  color: #fff;
+  /* padding: 20px; */
+  /* Espaço nas bordas */
+  background-image: url("fundocidade.jpg");
+  /* 👉 coloque o nome da sua imagem */
+  background-size: cover;
+  /* cobre toda a tela */
+  background-position: center;
+  /* centraliza a imagem */
+  background-repeat: no-repeat;
+  /* não repete a imagem */
+  background-attachment: fixed;
+  /* faz o fundo ficar fixo ao rolar a página */
+  /* Texto branco */
+  color: #f8f5f5;
+  /* cor do texto (para contraste) */
+  font-family: 'Playfair Display', serif;
+  /* sua fonte */
+}
+
+/* Seção principal com imagem de fundo */
+.hero {
+  background: url('https://images.unsplash.com/photo-1521119989659-a83eee488004?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  /* Corrigido o erro no link: faltava o '&' entre crop e w=1950 */
+  height: 100vh;
+  /* Altura da seção igual a altura da tela */
+  display: flex;
+  /* Flexbox para alinhar conteúdo */
+  align-items: center;
+  /* Alinha conteúdo verticalmente ao centro */
+  justify-content: center;
+  /* Alinha conteúdo horizontalmente ao centro */
+  text-align: left;
+  /* Texto alinhado à esquerda */
+  position: relative;
+  /* Permite usar ::before como camada por trás */
+}
+
+/* Qualquer imagem solta que for usada terá largura de 300px */
+img {
+  width: 200px;
+}
+
+/* Camada escura por cima da imagem de fundo */
+.hero::before {
+  content: "";
+  /* Cria um pseudo-elemento vazio */
+  position: absolute;
+  /* Posiciona sobre o .hero */
+  inset: 0;
+  /* Topo, esquerda, direita e baixo = 0 */
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Fundo preto com 60% de transparência */
+}
+
+/* Container de conteúdo dentro da hero */
+.conteudo {
+  position: relative;
+  /* Para ficar acima da camada escura */
+  z-index: 2;
+  /* Garante que fique na frente */
+  max-width: 800px;
+  /* Largura máxima do texto */
+  padding: 40px;
+  /* Espaço interno em todos os lados */
+}
+
+/* Estilo do título principal */
+h1 {
+  font-size: 4em;
+  /* Tamanho grande para destaque */
+  font-weight: bold;
+  /* Negrito */
+  line-height: 1.2;
+  /* Espaçamento entre linhas */
+}
+
+/* Texto FASHION, alinhado à direita */
+.fashion {
+  font-size: 4em;
+  /* Tamanho grande */
+  font-weight: bold;
+  /* Negrito */
+  margin-top: 20px;
+  /* Espaço acima */
+  text-align: right;
+  /* Alinha à direita */
+}
+
+/* Texto do slogan */
+.slogan {
+  margin-top: 20px;
+  /* Espaço acima */
+  font-size: 0.85em;
+  /* Um pouco menor que o padrão */
+  font-weight: 500;
+  /* Peso médio da fonte */
+  letter-spacing: 0.5px;
+  /* Espaço entre letras */
+  text-transform: uppercase;
+  /* Deixa tudo em maiúsculo */
+}
+
+/* Estilo da barra de navegação */
+nav {
+  position: absolute;
+  /* Posiciona no topo, fora do fluxo do conteúdo */
+  top: 30px;
+  /* Distância do topo da tela */
+  left: 50%;
+  /* Centraliza horizontalmente */
+  transform: translateX(-50%);
+  /* Corrige a centralização */
+  z-index: 10;
+  /* Fica acima de outros elementos */
+}
+
+/* Estilo da lista do menu */
+.menu {
+  list-style: none;
+  /* Remove os pontos da lista */
+  display: flex;
+  /* Deixa os itens lado a lado */
+  gap: 25px;
+  /* Espaço entre os botões */
+  align-items: center;
+  /* Alinha verticalmente */
+  position: relative;
+  /* Para manter controle se precisar usar position: absolute nos filhos */
+}
+
+/* Estilo dos links do menu */
+.menu li a {
+  text-decoration: none;
+  /* Remove sublinhado */
+  color: #fff;
+  /* Texto branco */
+  border: 2px solid #fff;
+  /* Borda branca */
+  padding: 8px 20px;
+  /* Espaçamento interno: 8px cima/baixo, 20px lados */
+  border-radius: 25px;
+  /* Bordas arredondadas */
+  font-size: 0.9em;
+  /* Um pouco menor que o padrão */
+  white-space: nowrap;
+  /* Impede o texto de quebrar em duas linhas */
+  display: inline-block;
+  /* Permite aplicar padding e largura sem virar um bloco */
+}
+
+/* Efeito quando passa o mouse nos botões do menu */
+.menu li a:hover {
+  background-color: #fff;
+  /* Fundo branco */
+  color: #000;
+  /* Texto preto */
+}
+
+/* Classe usada no botão "Reservar" (neste caso, nenhum estilo especial) */
+
+
+/* Container dos botões “Redes sociais” e “Ver preços” */
+.botoes {
+  margin-top: 30px;
+  /* Espaço acima */
+  display: flex;
+  /* Coloca os botões lado a lado */
+  gap: 15px;
+  /* Espaço entre os botões */
+}
+
+/* Estilo dos botões extras abaixo do texto */
+.botao {
+  text-decoration: none;
+  /* Remove sublinhado */
+  color: #f8f2f2;
+  /* Cor do texto (quase branco) */
+  border: 2px solid #fff;
+  /* Borda branca */
+  padding: 10px 18px;
+  /* Espaçamento interno confortável */
+  border-radius: 25px;
+  /* Bordas arredondadas */
+  font-weight: bold;
+  /* Negrito */
+  transition: all 0.3s ease;
+  /* Suaviza mudanças ao passar o mouse */
+}
+
+/* Efeito hover nos botões */
+.botao:hover {
+  background-color: #fff;
+  /* Fundo branco */
+  color: #000;
+  /* Texto preto */
+}
+
+a {
+  color: #19d8e6;
+  /* Cor azul clara para links */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+  /* Sublinhar ao passar o mouse */
+}
+
+iframe {
+  border: none;
+  max-width: 100%;
+}
+
+section.introducao {
+  padding-top: 100px;
+}
+
+.p1 {
+  padding: 3%;
+}
+
+h2 {
+  margin-top: 50px;
+}
+.espaco{
+  padding: 50px 0;
+}
+.top{
+  margin-top: 100px;
+}
+.s2{ 
+  margin-top: 20px;
+}
+.roupas{
+    margin-top: 30px;
+}
+   .img-fixa {
+            width: 200px;   /* largura fixa */
+            height: 400px;  /* altura fixa */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            margin: 10px;   /* espaço entre imagens */
+        }
+      .envie{
+         margin-top: 100px;
+}
+      .imagem{
+        margin-top: 20px;
+      }
+
+
+
